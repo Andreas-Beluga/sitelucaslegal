@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quiz do Destino</title>
+
+<!-- Fonte pixelada -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        background: radial-gradient(circle, #00c7a6 0%, #008b72 55%, #00493d 100%);
+        font-family: "Press Start 2P", cursive;
+        color:white;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    h1{
+        font-size:18px;
+        text-shadow:0 0 10px #67ffe0;
+        margin-bottom:40px;
+        max-width:600px;
+        line-height:32px;
+    }
+
+    /* Container das perguntas */
+    .box{
+        background: rgba(255,255,255,0.05);
+        padding: 35px;
+        border: 3px solid #7dffe8;
+        border-radius: 15px;
+        width: 650px;
+        backdrop-filter: blur(3px);
+        box-shadow: 0 0 20px #3affd3;
+    }
+
+    /* Botões pixelados */
+    button{
+        font-family:"Press Start 2P";
+        padding:15px 25px;
+        border:3px solid #7dffe8;
+        background:#006452;
+        color:white;
+        cursor:pointer;
+        margin:15px;
+        transition:0.2s;
+        border-radius:10px;
+        box-shadow:0 0 10px #3affd3;
+        font-size:12px;
+    }
+
+    button:hover{
+        transform:scale(1.1) rotate(-2deg);
+        background:#009e82;
+    }
+
+    /* Estilo para a imagem */
+    .imagem{
+        margin-top: 20px;
+        width: 200px;
+        height: auto;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1 id="pergunta">Carregando pergunta…</h1>
+    <div id="opcoes"></div>
+    <div id="imagem-container"></div> <!-- Container para a imagem -->
+</div>
+
+<script>
+    let etapa = 0;
+
+    const perguntas = [
+        {
+            pergunta: "Qual é o seu nome?",
+            respostas: ["Kaue", "Kauê", "Kauê", "Kauê"]
+        },
+        {
+            pergunta: "O que fazer no computador do SENAI?",
+            respostas: ["Instalar Roblox", "Baixar Minecraft pirata", "Instalar Free Fire", "Jogar alguma coisa (óbvio)"]
+        },
+        {
+            pergunta: "Você gosta da gente?",
+            respostas: ["Sim", "Claro"]
+        },
+        {
+            pergunta: "Ops! Sem internet! 📡🚫",
+            respostas: ["Reconectar"]
+        },
+        {
+            pergunta: "Ops! Sem internet! 📡🚫",
+            respostas: ["Reconectar"]
+        },
+        {
+            pergunta: "Ops! Sem internet! 📡🚫",
+            respostas: ["Reconectar"]
+        },
+        {
+            pergunta: "Ops! Sem internet! 📡🚫",
+            respostas: ["Reconectar"]
+        },
+
+        {
+            pergunta: "voce deseja baixar terifai original gratis 100% confiavel" ,
+            respostas: ["sim", "terifer"]
+        },
+        {
+            pergunta: "voce caçaria lendas com estes cavalheiros",
+            respostas: ["rodrigo"]
+        },
+    ];
+
+    function carregarPergunta(){
+        document.getElementById("pergunta").innerText = perguntas[etapa].pergunta;
+
+        let opcoesDiv = document.getElementById("opcoes");
+        opcoesDiv.innerHTML = "";
+        let imagemContainer = document.getElementById("imagem-container");
+        imagemContainer.innerHTML = ""; // Limpa a imagem anterior
+
+        perguntas[etapa].respostas.forEach(resp => {
+            let btn = document.createElement("button");
+            btn.innerText = resp;
+
+            btn.onclick = () => {
+                etapa++;
+                if(etapa >= perguntas.length){
+                    window.location.href = "homenageado.html";
+                } else {
+                    carregarPergunta();
+                }
+            };
+
+            opcoesDiv.appendChild(btn);
+        });
+
+        // Adiciona a imagem na penúltima pergunta (terifer.png)
+        if (etapa === perguntas.length - 2) {
+            let img = document.createElement("img");
+            img.src = "terifer.png"; // Caminho da imagem
+            img.alt = "Terifer Original";
+            img.classList.add("imagem"); // Estilo da imagem
+            imagemContainer.appendChild(img);
+        }
+
+        // Adiciona a imagem na última pergunta (lenda.png)
+        if (etapa === perguntas.length - 1) {
+            let img = document.createElement("img");
+            img.src = "lenda.png"; // Caminho da imagem
+            img.alt = "Lendas";
+            img.classList.add("imagem"); // Estilo da imagem
+            imagemContainer.appendChild(img);
+        }
+    }
+
+    carregarPergunta();
+</script>
+
+</body>
+</html>

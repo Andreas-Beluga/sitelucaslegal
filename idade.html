@@ -1,0 +1,141 @@
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Digite sua idade</title>
+
+    <!-- Fonte Pixelada -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* ======== PALETA VERDE-ÁGUA ======== */
+        body{
+            margin:0;
+            height:100vh;
+            background: radial-gradient(circle, #00c7a6 0%, #008b72 55%, #00493d 100%);
+            font-family: Arial, sans-serif;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            overflow:hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: "Press Start 2P", cursive;
+        }
+
+        /* Mensagem superior */
+        .msg-topo{
+            font-family: "Press Start 2P", cursive;
+            font-size:14px;
+            margin-bottom:25px;
+            text-shadow:0 0 10px #67ffe0;
+        }
+
+        h2{
+            font-size:16px;
+            text-shadow:0 0 10px #67ffe0;
+            margin-bottom:15px;
+        }
+
+        form{
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border: 3px solid #7dffe8;
+            border-radius: 15px;
+            width: 500px;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 0 20px #3affd3;
+        }
+
+        h3{
+            font-size:12px;
+            margin-bottom:25px;
+            text-shadow:0 0 10px #67ffe0;
+        }
+
+        #dateDisplay{
+            color:#affff3;
+            text-shadow:0 0 8px #67ffe0;
+        }
+
+        /* Botões pixelados */
+        button{
+            font-family: "Press Start 2P";
+            padding:12px 18px;
+            border:3px solid #7dffe8;
+            background:#006452;
+            color:white;
+            cursor:pointer;
+            margin:5px;
+            transition:0.2s;
+            border-radius:10px;
+            box-shadow:0 0 10px #3affd3;
+        }
+
+        button:hover{
+            transform:scale(1.1) rotate(-2deg);
+            background:#009e82;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="msg-topo"> Perfeito! Mas agora precisamos da sua idade… </div>
+
+    <h2>Selecione sua data de nascimento (modo impossível 😭)</h2>
+
+    <form>
+        <h3>Data selecionada: <span id="dateDisplay"></span></h3>
+
+        <div>
+            <button type="button" onclick="setDate(1)">≪≪</button>
+            <button type="button" onclick="addDate(-1)">‹</button>
+
+            <button type="button" id="submit">Confirmar</button>
+
+            <button type="button" onclick="addDate(1)">›</button>
+            <button type="button" onclick="setDate(-1)">≫≫</button>
+        </div>
+    </form>
+
+    <script>
+        var date = new Date();
+        var dateDisplay = document.getElementById("dateDisplay");
+
+        function pad(n){ return ("0"+n).slice(-2); }
+
+        function update(){
+            dateDisplay.innerHTML =
+                pad(date.getDate()) + "/" +
+                pad(date.getMonth()+1) + "/" +
+                date.getFullYear();
+        }
+
+        function addDate(v){
+            date.setDate(date.getDate() + v);
+            update();
+        }
+
+        function setDate(v){
+            if(v == 1){
+                date = new Date(1950,0,1);
+            } else {
+                date = new Date();
+            }
+            update();
+        }
+
+        update();
+
+        document.getElementById("submit").onclick = () => {
+            localStorage.setItem("idadeData", date.toISOString());
+            window.location.href = "perguntas.html";
+        };
+    </script>
+
+</body>
+</html>

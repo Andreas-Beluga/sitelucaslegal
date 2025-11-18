@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pergunta final</title>
+
+<!-- Fonte Pixelada -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<!-- Biblioteca de confetes -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        background: radial-gradient(circle, #00c7a6 0%, #008b72 55%, #00493d 100%);
+        font-family: "Press Start 2P", cursive;
+        color:white;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    /* Caixa com borda neon */
+    .box{
+        background: rgba(255,255,255,0.05);
+        padding: 35px;
+        border: 3px solid #7dffe8;
+        border-radius: 15px;
+        width: 650px;
+        backdrop-filter: blur(3px);
+        box-shadow: 0 0 20px #3affd3;
+        margin-bottom:20px;
+    }
+
+    h1{
+        font-size:18px;
+        text-shadow:0 0 10px #67ffe0;
+        line-height:32px;
+    }
+
+    /* Botões pixelados */
+    button{
+        font-family:"Press Start 2P";
+        padding:15px 25px;
+        border:3px solid #7dffe8;
+        background:#006452;
+        color:white;
+        cursor:pointer;
+        margin:15px;
+        transition:0.2s;
+        border-radius:10px;
+        box-shadow:0 0 10px #3affd3;
+        font-size:12px;
+    }
+
+    button:hover{
+        transform:scale(1.1) rotate(-2deg);
+        background:#009e82;
+    }
+
+    /* Botão NÃO foge */
+    #no{
+        position:absolute;
+        top:70%;
+        left:40%;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div style="font-size:14px; margin-bottom:25px; text-shadow:0 0 10px #67ffe0;">
+        Momento decisivo, professor... 👀
+    </div>
+
+    <h1>Você aceita ser nosso homenageado?</h1>
+
+    <button onclick="sim()">SIM</button>
+    <button id="no">NÃO</button>
+</div>
+
+<script>
+const no = document.getElementById("no");
+
+no.onmouseover = () => {
+    const maxX = window.innerWidth - no.offsetWidth;
+    const maxY = window.innerHeight - no.offsetHeight;
+
+    no.style.left = Math.random() * maxX + "px";
+    no.style.top  = Math.random() * maxY + "px";
+};
+
+/* Confete com explosões bonitas */
+function soltarConfete() {
+
+    // Confete principal
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+
+    // Lateral esquerda
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.8 }
+        });
+    }, 250);
+
+    // Lateral direita
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.8 }
+        });
+    }, 400);
+}
+
+function sim(){
+    soltarConfete();
+
+    setTimeout(() => {
+        window.location.href = "final.html";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

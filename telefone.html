@@ -1,0 +1,143 @@
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Digite seu telefone</title>
+
+    <!-- Fonte Pixelada -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* ======== PALETA VERDE-ÁGUA ======== */
+        body{
+            margin:0;
+            height:100vh;
+            background: radial-gradient(circle, #00c7a6 0%, #008b72 55%, #00493d 100%);
+            font-family: Arial, sans-serif;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            overflow:hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: "Press Start 2P", cursive;
+        }
+
+        /* Mensagem superior */
+        .msg-topo{
+            font-family: "Press Start 2P", cursive;
+            font-size:14px;
+            margin-bottom:25px;
+            text-shadow:0 0 10px #67ffe0;
+        }
+
+        h2{
+            font-size:16px;
+            text-shadow:0 0 10px #67ffe0;
+            margin-bottom:15px;
+        }
+
+        form{
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border: 3px solid #7dffe8;
+            border-radius: 15px;
+            width: 500px;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 0 20px #3affd3;
+        }
+
+        h3{
+            font-size:12px;
+            margin-bottom:25px;
+        }
+
+        #phoneDisplay{
+            color:#affff3;
+        }
+
+        /* Slider estilizado verde-água */
+        input[type=range] {
+            width:100%;
+            -webkit-appearance:none;
+            background:transparent;
+            transform: rotate(7deg);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            height:10px;
+            background: linear-gradient(90deg, #d5fff5, #8affdd, #3affd3);
+            border-radius:5px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance:none;
+            height:25px;
+            width:25px;
+            border-radius:50%;
+            background:#00ffe0;
+            border:2px solid #ffffff;
+            margin-top:-7px;
+            cursor:pointer;
+            box-shadow: 0 0 10px #00ffe0;
+        }
+
+        /* Botão pixelado verde água */
+        button{
+            font-family: "Press Start 2P";
+            padding:15px 25px;
+            border:3px solid #7dffe8;
+            background:#006452;
+            color:white;
+            cursor:pointer;
+            margin-top:20px;
+            transition:0.2s;
+            border-radius:10px;
+            box-shadow:0 0 10px #3affd3;
+        }
+
+        button:hover{
+            transform:scale(1.1) rotate(-2deg);
+            background:#009e82;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="msg-topo"> Perfeito! Mas agora precisamos do seu telefone… </div>
+
+    <h2>Selecione seu telefone (boa sorte 😭)</h2>
+
+    <form>
+        <h3>Telefone selecionado: <span id="phoneDisplay"></span></h3>
+
+        <input id="slider" type="range" min="10000000000" max="99999999999" value="55555555555">
+
+        <br><br>
+        <button type="button" id="continuar">Continuar</button>
+    </form>
+
+    <script>
+        var slider = document.getElementById("slider");
+        var phoneDisplay = document.getElementById("phoneDisplay");
+
+        function PhoneNumberToDisplay(value){
+            value = value.toString();
+            return "(" + value.substr(0,2) + ") " + value.substr(2,5) + "-" + value.substr(7,4);
+        }
+
+        slider.oninput = () => {
+            phoneDisplay.innerHTML = PhoneNumberToDisplay(slider.value);
+        };
+        slider.oninput();
+
+        document.getElementById("continuar").onclick = () => {
+            localStorage.setItem("telefone", slider.value);
+            window.location.href = "idade.html";
+        };
+    </script>
+</body>
+</html>
